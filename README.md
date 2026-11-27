@@ -1,35 +1,69 @@
-# Beat License & Contract Automation Studio
+# Beat License Generator
 
-A local-first web application built with **React**, **TypeScript**, and **Vite** that automates off-platform music beat licensing agreements. Inspired by BeatStars' custom contract engine, it allows independent music producers to manage license tier presets, customize legal templates using dynamic `{VARIABLE}` placeholders, compute pro-rata pricing for multi-beat promotions (e.g., *Buy 2 Get 1 Free*), and export clean A4 PDF contracts.
+A web app that helps music producers create beat licensing agreements in minutes instead of writing them by hand.
 
-## Key Features
+**Live demo:** https://beat-license-generator.vercel.app/
 
-- **BeatStars-Style Variable Interpolation Engine:** Supports 20+ dynamic placeholders (`{LICENSE_NAME}`, `{PRODUCT_TITLE}`, `{PRODUCT_PRICE}`, `{PRODUCER_IPI}`, etc.) with real-time unresolved tag validation.
-- **Pro-Rata Bundle & Promotion Splitter:** Automatically divides total bundle payments across all beats in an order (`Total Paid ÷ Track Count`) and generates separate individual agreements per track.
-- **Configurable License Tier Presets:** Pre-configured with 4 standard non-exclusive tiers (**MP3 Lease**, **WAV Lease**, **Stems Lease**, **Unlimited Lease**) in both THB and USD, persisted locally via `localStorage` with JSON backup export/import.
-- **Print-Ready A4 PDF Output:** Dedicated `@media print` stylesheet formats the live preview into a clean legal document ready for PDF export and electronic execution.
+<!-- Add screenshots here, e.g. ![Screenshot](docs/screenshot.png) -->
 
-## Architecture
+## Features
 
-```text
-src/
-├── types/license.ts          # Strongly-typed domain models for presets, orders, and output docs
-├── data/defaultPresets.ts    # Default tier configurations, variable registry, and legal template
-├── engine/templateParser.ts  # Pure functions for variable interpolation & pro-rata calculations
-└── App.tsx                   # Main workspace UI (Generator, Preset Manager, Template Editor)
-tests/
-└── templateParser.test.ts    # Automated assertions for pro-rata math and variable replacement
-```
+- **Five license tiers:** MP3, WAV, Stems, Unlimited, and Exclusive, each with its own price and usage terms.
+- **Multi-beat bundles:** license several beats in one agreement, with pro-rated pricing.
+- **Royalty and publishing splits:** set the producer and artist percentages for each agreement.
+- **Editable templates:** edit the contract text and click to insert fields such as artist name, beat title, and price.
+- **Producer profile:** save your name, contact details, and a signature image once and reuse them in every contract.
+- **Export:** download the agreement as a PDF or a Word document.
+- **Thai language support:** generated documents use IBM Plex Sans Thai, so Thai text renders correctly.
+- **Local storage with backup:** settings and templates are saved in the browser, and you can export or restore a backup file.
+
+## Tech Stack
+
+| Area | Tools |
+|------|-------|
+| Front end | React, TypeScript, Vite |
+| PDF export | jsPDF, html2canvas |
+| Storage | Browser localStorage |
+| Hosting | Vercel |
 
 ## Getting Started
 
+Requires Node.js 20 or newer.
+
 ```bash
-# Install dependencies
+git clone https://github.com/ron58924/beat-license-generator.git
+cd beat-license-generator
 npm install
-
-# Run development server
 npm run dev
-
-# Run unit tests (Node 22+ native TypeScript strip-types)
-node --experimental-strip-types tests/templateParser.test.ts
 ```
+
+Then open http://localhost:5173.
+
+To make a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+beat-license-generator/
+├── public/
+├── src/
+│   ├── data/       # license tiers and default templates
+│   ├── engine/     # pricing, contract generation, and export logic
+│   ├── types/      # TypeScript types
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── tests/
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+## Disclaimer
+
+The generated agreements are templates and are not legal advice. Check the terms with a lawyer before using them in a real deal.

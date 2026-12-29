@@ -46,6 +46,7 @@ export interface OrderInput {
   trackTitles: string[];
   /** Master royalty % for this order (exclusive contracts). */
   masterRoyaltyPercent: number;
+  priorLicenses: string;
 }
 
 export interface GeneratedContract {

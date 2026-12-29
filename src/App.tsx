@@ -420,9 +420,8 @@ function CalendarDatePicker({ value, onChange }: CalendarDatePickerProps) {
                 <button
                   key={day}
                   type="button"
-                  className={`calendar-day ${selected ? 'is-selected' : ''} ${
-                    isToday ? 'is-today' : ''
-                  }`}
+                  className={`calendar-day ${selected ? 'is-selected' : ''} ${isToday ? 'is-today' : ''
+                    }`}
                   onClick={() => handleSelectDay(day)}
                 >
                   {day}
@@ -519,6 +518,7 @@ export function App() {
     currency: 'THB',
     totalPaid: presets[1]?.defaultPriceTHB || 1690,
     promoLabel: '',
+    priorLicenses: '',
     trackTitles: [''],
     masterRoyaltyPercent: royaltyOf(presets[1] || presets[0]),
   }));
@@ -690,10 +690,10 @@ export function App() {
         promoLabel: !isAuto
           ? prev.promoLabel
           : nextTracks.length === 2
-          ? 'Buy 1 Get 1 Free Bundle'
-          : nextTracks.length === 3
-          ? 'Buy 2 Get 1 Free Bundle'
-          : prev.promoLabel,
+            ? 'Buy 1 Get 1 Free Bundle'
+            : nextTracks.length === 3
+              ? 'Buy 2 Get 1 Free Bundle'
+              : prev.promoLabel,
       };
     });
   };
@@ -870,8 +870,8 @@ export function App() {
     contractTypeOf(preset) === 'free'
       ? 'Free'
       : order.currency === 'THB'
-      ? `฿${preset.defaultPriceTHB.toLocaleString()}`
-      : `$${preset.defaultPriceUSD}`;
+        ? `฿${preset.defaultPriceTHB.toLocaleString()}`
+        : `$${preset.defaultPriceUSD}`;
 
   const producerName = producer.alias || producer.legalName || 'Producer';
 
@@ -1049,8 +1049,8 @@ export function App() {
                                   ? `Exclusive · ${royaltyOf(preset)}% master royalty`
                                   : 'Exclusive · license fee only'
                                 : contractTypeOf(preset) === 'free'
-                                ? 'Non-profit only · YouTube claimed'
-                                : `${preset.fileType} · ${preset.audioStreams} streams`}
+                                  ? 'Non-profit only · YouTube claimed'
+                                  : `${preset.fileType} · ${preset.audioStreams} streams`}
                             </span>
                           </span>
                           <span className="tier-option-price">{formatPrice(preset)}</span>
@@ -1103,51 +1103,59 @@ export function App() {
                       ))}
                     </div>
                   </div>
-
+                  <div className="form-group">
+                    <label className="field-label">Prior non-exclusive licenses (Exclusive only)</label>
+                    <textarea
+                      rows={4}
+                      placeholder="Leave blank if none. One per line: buyer, license type, date, limits, expiry"
+                      value={order.priorLicenses}
+                      onChange={(e) => setOrder({ ...order, priorLicenses: e.target.value })}
+                    />
+                  </div>
                   {isFree ? (
                     <div className="static-value">
                       Free license · no payment · YouTube uploads claimed by you
                     </div>
                   ) : (
-                  <div className="field-row">
-                    <div className="field">
-                      <span className="label">Currency</span>
-                      <div className="segmented" role="tablist">
-                        {(['THB', 'USD'] as Currency[]).map((c) => (
-                          <button
-                            key={c}
-                            type="button"
-                            className={order.currency === c ? 'is-active' : ''}
-                            onClick={() => handleCurrencyChange(c)}
-                          >
-                            {c === 'THB' ? 'THB ฿' : 'USD $'}
-                          </button>
-                        ))}
+                    <div className="field-row">
+                      <div className="field">
+                        <span className="label">Currency</span>
+                        <div className="segmented" role="tablist">
+                          {(['THB', 'USD'] as Currency[]).map((c) => (
+                            <button
+                              key={c}
+                              type="button"
+                              className={order.currency === c ? 'is-active' : ''}
+                              onClick={() => handleCurrencyChange(c)}
+                            >
+                              {c === 'THB' ? 'THB ฿' : 'USD $'}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="field">
+                        <label className="label" htmlFor="total-paid">
+                          Total paid
+                        </label>
+                        <div className="input-affix">
+                          <span>{order.currency === 'THB' ? '฿' : '$'}</span>
+                          <input
+                            id="total-paid"
+                            className="input"
+                            type="number"
+                            min={0}
+                            step="any"
+                            value={order.totalPaid}
+                            onChange={(e) =>
+                              setOrder({
+                                ...order,
+                                totalPaid: parseFloat(e.target.value) || 0,
+                              })
+                            }
+                          />
+                        </div>
                       </div>
                     </div>
-                    <div className="field">
-                      <label className="label" htmlFor="total-paid">
-                        Total paid
-                      </label>
-                      <div className="input-affix">
-                        <span>{order.currency === 'THB' ? '฿' : '$'}</span>
-                        <input
-                          id="total-paid"
-                          className="input"
-                          type="number"
-                          min={0}
-                          step="any"
-                          value={order.totalPaid}
-                          onChange={(e) =>
-                            setOrder({
-                              ...order,
-                              totalPaid: parseFloat(e.target.value) || 0,
-                            })
-                          }
-                        />
-                      </div>
-                    </div>
-                  </div>
                   )}
 
                   {isExclusive && (
@@ -1277,9 +1285,8 @@ export function App() {
                           type="button"
                           role="tab"
                           aria-selected={currentDoc?.index === doc.index}
-                          className={`doc-tab ${
-                            currentDoc?.index === doc.index ? 'is-active' : ''
-                          }`}
+                          className={`doc-tab ${currentDoc?.index === doc.index ? 'is-active' : ''
+                            }`}
                           onClick={() => setSelectedDocIndex(doc.index)}
                         >
                           {doc.trackTitle}
@@ -1545,9 +1552,8 @@ export function App() {
                     <button
                       key={p.id}
                       type="button"
-                      className={`tier-nav-item ${
-                        activeEditingPreset?.id === p.id ? 'is-active' : ''
-                      }`}
+                      className={`tier-nav-item ${activeEditingPreset?.id === p.id ? 'is-active' : ''
+                        }`}
                       onClick={() => setEditingPresetId(p.id)}
                     >
                       <span className="tier-nav-name">{p.name}</span>
@@ -1556,8 +1562,8 @@ export function App() {
                         {contractTypeOf(p) === 'exclusive'
                           ? ' · Exclusive'
                           : contractTypeOf(p) === 'free'
-                          ? ' · Free'
-                          : ''}
+                            ? ' · Free'
+                            : ''}
                       </span>
                     </button>
                   ))}
